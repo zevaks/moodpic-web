@@ -42,14 +42,24 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, _) => MoodpicWidget(),
         ),
         FFRoute(
-          name: MoodpicWidget.routeName,
-          path: MoodpicWidget.routePath,
-          builder: (context, params) => MoodpicWidget(),
-        ),
-        FFRoute(
           name: CommingSoonWidget.routeName,
           path: CommingSoonWidget.routePath,
           builder: (context, params) => CommingSoonWidget(),
+        ),
+        FFRoute(
+          name: ResetWidget.routeName,
+          path: ResetWidget.routePath,
+          builder: (context, params) => ResetWidget(),
+        ),
+        FFRoute(
+          name: SuccessWidget.routeName,
+          path: SuccessWidget.routePath,
+          builder: (context, params) => SuccessWidget(),
+        ),
+        FFRoute(
+          name: MoodpicWidget.routeName,
+          path: MoodpicWidget.routePath,
+          builder: (context, params) => MoodpicWidget(),
         ),
         FFRoute(
           name: MoodboardWidget.routeName,
@@ -72,21 +82,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => TermsWidget(),
         ),
         FFRoute(
-          name: ResetWidget.routeName,
-          path: ResetWidget.routePath,
-          builder: (context, params) => ResetWidget(),
-        ),
-        FFRoute(
-          name: SuccessWidget.routeName,
-          path: SuccessWidget.routePath,
-          builder: (context, params) => SuccessWidget(),
-        ),
-        FFRoute(
-          name: BlogPage1Widget.routeName,
-          path: BlogPage1Widget.routePath,
-          builder: (context, params) => BlogPage1Widget(),
-        ),
-        FFRoute(
           name: ContactsWidget.routeName,
           path: ContactsWidget.routePath,
           builder: (context, params) => ContactsWidget(),
@@ -105,8 +100,59 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           name: DataRemovalWidget.routeName,
           path: DataRemovalWidget.routePath,
           builder: (context, params) => DataRemovalWidget(),
+        ),
+        FFRoute(
+          name: PolicyDubWidget.routeName,
+          path: PolicyDubWidget.routePath,
+          builder: (context, params) => PolicyDubWidget(),
+        ),
+        FFRoute(
+          name: GoldenPageWidget.routeName,
+          path: GoldenPageWidget.routePath,
+          builder: (context, params) => GoldenPageWidget(),
+        ),
+        FFRoute(
+          name: GoldenPageCopyWidget.routeName,
+          path: GoldenPageCopyWidget.routePath,
+          builder: (context, params) => GoldenPageCopyWidget(),
+        ),
+        FFRoute(
+          name: MobileMenuWidget.routeName,
+          path: MobileMenuWidget.routePath,
+          builder: (context, params) => MobileMenuWidget(),
+        ),
+        FFRoute(
+          name: MoodpicCopyWidget.routeName,
+          path: MoodpicCopyWidget.routePath,
+          builder: (context, params) => MoodpicCopyWidget(),
+        ),
+        FFRoute(
+          name: FeaturesWidget.routeName,
+          path: FeaturesWidget.routePath,
+          builder: (context, params) => FeaturesWidget(),
+        ),
+        FFRoute(
+          name: ContactsCopyWidget.routeName,
+          path: ContactsCopyWidget.routePath,
+          builder: (context, params) => ContactsCopyWidget(),
+        ),
+        FFRoute(
+          name: DataRemovalCopyWidget.routeName,
+          path: DataRemovalCopyWidget.routePath,
+          builder: (context, params) => DataRemovalCopyWidget(),
+        ),
+        FFRoute(
+          name: PrivacyCopyWidget.routeName,
+          path: PrivacyCopyWidget.routePath,
+          builder: (context, params) => PrivacyCopyWidget(),
+        ),
+        FFRoute(
+          name: TermsCopyWidget.routeName,
+          path: TermsCopyWidget.routePath,
+          builder: (context, params) => TermsCopyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
+      observers: [routeObserver],
     );
 
 extension NavParamExtensions on Map<String, String?> {

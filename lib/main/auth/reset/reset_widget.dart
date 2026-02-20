@@ -440,7 +440,7 @@ class _ResetWidgetState extends State<ResetWidget>
                                                               .routeName,
                                                           extra: <String,
                                                               dynamic>{
-                                                            kTransitionInfoKey:
+                                                            '__transition_info__':
                                                                 TransitionInfo(
                                                               hasTransition:
                                                                   true,
@@ -1114,7 +1114,7 @@ class _ResetWidgetState extends State<ResetWidget>
                                                                         .routeName,
                                                                     extra: <String,
                                                                         dynamic>{
-                                                                      kTransitionInfoKey:
+                                                                      '__transition_info__':
                                                                           TransitionInfo(
                                                                         hasTransition:
                                                                             true,
@@ -1134,9 +1134,9 @@ class _ResetWidgetState extends State<ResetWidget>
                                                                           Text(
                                                                         FFLocalizations.of(context)
                                                                             .getVariableText(
-                                                                          ruText:
-                                                                              'Сбой: Ваш пароль не был обновлен',
                                                                           enText:
+                                                                              'Сбой: Ваш пароль не был обновлен',
+                                                                          ruText:
                                                                               'Failed: Your password was not updated',
                                                                           csText:
                                                                               'Selhalo: Vaše heslo nebylo aktualizováno',
@@ -1423,7 +1423,7 @@ class _ResetWidgetState extends State<ResetWidget>
                                           context.goNamed(
                                             PrivacyWidget.routeName,
                                             extra: <String, dynamic>{
-                                              kTransitionInfoKey:
+                                              '__transition_info__':
                                                   TransitionInfo(
                                                 hasTransition: true,
                                                 transitionType:
@@ -1485,7 +1485,7 @@ class _ResetWidgetState extends State<ResetWidget>
                                           context.goNamed(
                                             TermsWidget.routeName,
                                             extra: <String, dynamic>{
-                                              kTransitionInfoKey:
+                                              '__transition_info__':
                                                   TransitionInfo(
                                                 hasTransition: true,
                                                 transitionType:
