@@ -1,8 +1,9 @@
 import '/flutter_flow/flutter_flow_util.dart';
-import 'blog_page1_widget.dart' show BlogPage1Widget;
+import 'mood_board_preview_comp_widget.dart' show MoodBoardPreviewCompWidget;
 import 'package:flutter/material.dart';
 
-class BlogPage1Model extends FlutterFlowModel<BlogPage1Widget> {
+class MoodBoardPreviewCompModel
+    extends FlutterFlowModel<MoodBoardPreviewCompWidget> {
   @override
   void initState(BuildContext context) {}
 

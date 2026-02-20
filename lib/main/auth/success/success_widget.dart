@@ -437,7 +437,7 @@ class _SuccessWidgetState extends State<SuccessWidget>
                                                                 .routeName,
                                                             extra: <String,
                                                                 dynamic>{
-                                                              kTransitionInfoKey:
+                                                              '__transition_info__':
                                                                   TransitionInfo(
                                                                 hasTransition:
                                                                     true,
@@ -955,7 +955,7 @@ class _SuccessWidgetState extends State<SuccessWidget>
                                               context.goNamed(
                                                 PrivacyWidget.routeName,
                                                 extra: <String, dynamic>{
-                                                  kTransitionInfoKey:
+                                                  '__transition_info__':
                                                       TransitionInfo(
                                                     hasTransition: true,
                                                     transitionType:
@@ -1023,7 +1023,7 @@ class _SuccessWidgetState extends State<SuccessWidget>
                                               context.goNamed(
                                                 TermsWidget.routeName,
                                                 extra: <String, dynamic>{
-                                                  kTransitionInfoKey:
+                                                  '__transition_info__':
                                                       TransitionInfo(
                                                     hasTransition: true,
                                                     transitionType:

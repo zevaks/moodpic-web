@@ -215,8 +215,8 @@ class ThemeTypography extends Typography {
   bool get displayLargeIsCustom => false;
   TextStyle get displayLarge => GoogleFonts.inter(
         color: theme.grey1,
-        fontWeight: FontWeight.w100,
-        fontSize: 12.0,
+        fontWeight: FontWeight.bold,
+        fontSize: 42.0,
       );
   String get displayMediumFamily => 'Inter';
   bool get displayMediumIsCustom => false;

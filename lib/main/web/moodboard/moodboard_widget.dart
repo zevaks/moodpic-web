@@ -1,14 +1,15 @@
 import '/backend/schema/enums/enums.dart';
 import '/backend/supabase/supabase.dart';
 import '/flutter_flow/flutter_flow_animations.dart';
+import '/flutter_flow/flutter_flow_expanded_image_view.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/index.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'moodboard_model.dart';
 export 'moodboard_model.dart';
@@ -95,12 +96,15 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
             canPop: false,
             child: Scaffold(
               key: scaffoldKey,
-              backgroundColor: FlutterFlowTheme.of(context).background,
+              backgroundColor: colorFromCssString(
+                _model.getMoodbaord!.firstOrNull!.mdbBkgColor!,
+                defaultColor: Colors.white,
+              ),
               body: SafeArea(
                 top: true,
                 child: Container(
                   decoration: BoxDecoration(
-                    color: FlutterFlowTheme.of(context).background,
+                    color: Colors.white,
                   ),
                   alignment: AlignmentDirectional(0.0, 0.0),
                   child: Builder(
@@ -109,7 +113,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                         return Container(
                           width: 50.0,
                           height: 50.0,
-                          decoration: BoxDecoration(),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                          ),
                           alignment: AlignmentDirectional(0.0, 0.0),
                           child: Align(
                             alignment: AlignmentDirectional(0.0, -1.0),
@@ -188,89 +194,6 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                   mainAxisSize: MainAxisSize.max,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    InkWell(
-                                      splashColor: Colors.transparent,
-                                      focusColor: Colors.transparent,
-                                      hoverColor: Colors.transparent,
-                                      highlightColor: Colors.transparent,
-                                      onTap: () async {
-                                        // To home Page
-
-                                        context.goNamed(
-                                          MoodpicWidget.routeName,
-                                          extra: <String, dynamic>{
-                                            kTransitionInfoKey: TransitionInfo(
-                                              hasTransition: true,
-                                              transitionType:
-                                                  PageTransitionType.fade,
-                                              duration:
-                                                  Duration(milliseconds: 0),
-                                            ),
-                                          },
-                                        );
-                                      },
-                                      child: Row(
-                                        mainAxisSize: MainAxisSize.max,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
-                                            child: Image.asset(
-                                              'assets/images/MainLogo.png',
-                                              width: MediaQuery.sizeOf(context)
-                                                          .width >
-                                                      768.0
-                                                  ? 45.0
-                                                  : 30.0,
-                                              height: MediaQuery.sizeOf(context)
-                                                          .width >
-                                                      768.0
-                                                  ? 45.0
-                                                  : 30.0,
-                                              fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                          Text(
-                                            FFAppConstants.AppName,
-                                            style: FlutterFlowTheme.of(context)
-                                                .titleLarge
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleLarge
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleLarge
-                                                            .fontStyle,
-                                                  ),
-                                                  fontSize:
-                                                      MediaQuery.sizeOf(context)
-                                                                  .width >
-                                                              768.0
-                                                          ? 24.0
-                                                          : 18.0,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleLarge
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleLarge
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(width: 16.0)),
-                                      ),
-                                    ),
                                     Flexible(
                                       child: Row(
                                         mainAxisSize: MainAxisSize.max,
@@ -290,10 +213,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                       .override(
                                                         font: GoogleFonts.inter(
                                                           fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .displayMedium
-                                                                  .fontWeight,
+                                                              FontWeight.w600,
                                                           fontStyle:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -308,10 +228,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                             : 24.0,
                                                         letterSpacing: 0.0,
                                                         fontWeight:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .displayMedium
-                                                                .fontWeight,
+                                                            FontWeight.w600,
                                                         fontStyle:
                                                             FlutterFlowTheme.of(
                                                                     context)
@@ -322,6 +239,10 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                           ),
                                         ],
                                       ),
+                                    ),
+                                    Divider(
+                                      thickness: 0.5,
+                                      color: FlutterFlowTheme.of(context).grey4,
                                     ),
                                     Row(
                                       mainAxisSize: MainAxisSize.max,
@@ -363,11 +284,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                               .titleLarge
                                               .override(
                                                 font: GoogleFonts.inter(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleLarge
-                                                          .fontWeight,
+                                                  fontWeight: FontWeight.w600,
                                                   fontStyle:
                                                       FlutterFlowTheme.of(
                                                               context)
@@ -381,10 +298,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                         ? 24.0
                                                         : 18.0,
                                                 letterSpacing: 0.0,
-                                                fontWeight:
-                                                    FlutterFlowTheme.of(context)
-                                                        .titleLarge
-                                                        .fontWeight,
+                                                fontWeight: FontWeight.w600,
                                                 fontStyle:
                                                     FlutterFlowTheme.of(context)
                                                         .titleLarge
@@ -426,7 +340,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     context)
                                                                 .width >
                                                             768.0
-                                                        ? 24.0
+                                                        ? 22.0
                                                         : 20.0,
                                                   ),
                                                   Text(
@@ -474,10 +388,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                           font:
                                                               GoogleFonts.inter(
                                                             fontWeight:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .titleMedium
-                                                                    .fontWeight,
+                                                                FontWeight.w600,
                                                             fontStyle:
                                                                 FlutterFlowTheme.of(
                                                                         context)
@@ -492,10 +403,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                               : 16.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .titleMedium
-                                                                  .fontWeight,
+                                                              FontWeight.w600,
                                                           fontStyle:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -537,6 +445,8 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     .titleMedium
                                                                     .fontStyle,
                                                           ),
+                                                          color:
+                                                              Color(0xFF5F6368),
                                                           fontSize: MediaQuery.sizeOf(
                                                                           context)
                                                                       .width >
@@ -584,7 +494,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                       context)
                                                                   .width >
                                                               768.0
-                                                          ? 24.0
+                                                          ? 22.0
                                                           : 20.0,
                                                     ),
                                                   ),
@@ -633,10 +543,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                           font:
                                                               GoogleFonts.inter(
                                                             fontWeight:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .titleMedium
-                                                                    .fontWeight,
+                                                                FontWeight.w600,
                                                             fontStyle:
                                                                 FlutterFlowTheme.of(
                                                                         context)
@@ -651,10 +558,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                               : 16.0,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .titleMedium
-                                                                  .fontWeight,
+                                                              FontWeight.w600,
                                                           fontStyle:
                                                               FlutterFlowTheme.of(
                                                                       context)
@@ -696,6 +600,8 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     .titleMedium
                                                                     .fontStyle,
                                                           ),
+                                                          color:
+                                                              Color(0xFF5F6368),
                                                           fontSize: MediaQuery.sizeOf(
                                                                           context)
                                                                       .width >
@@ -754,7 +660,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         context)
                                                                     .width >
                                                                 768.0
-                                                            ? 24.0
+                                                            ? 22.0
                                                             : 20.0,
                                                       ),
                                                       Text(
@@ -806,10 +712,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                   font:
                                                                       GoogleFonts
                                                                           .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .titleMedium
-                                                                        .fontWeight,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
                                                                     fontStyle: FlutterFlowTheme.of(
                                                                             context)
                                                                         .titleMedium
@@ -822,10 +727,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                           : 16.0,
                                                                   letterSpacing:
                                                                       0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .titleMedium
-                                                                      .fontWeight,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
@@ -871,6 +775,8 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                       .titleMedium
                                                                       .fontStyle,
                                                                 ),
+                                                                color: Color(
+                                                                    0xFF5F6368),
                                                                 fontSize:
                                                                     MediaQuery.sizeOf(context).width >
                                                                             768.0
@@ -911,7 +817,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                     ?.mdbTerms !=
                                                 ''))
                                       Divider(
-                                        thickness: 2.0,
+                                        thickness: 0.5,
                                         color:
                                             FlutterFlowTheme.of(context).grey4,
                                       ),
@@ -959,7 +865,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                       context)
                                                                   .width >
                                                               768.0
-                                                          ? 24.0
+                                                          ? 22.0
                                                           : 20.0,
                                                     ),
                                                     Text(
@@ -1011,10 +917,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                 font:
                                                                     GoogleFonts
                                                                         .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .titleMedium
-                                                                      .fontWeight,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
@@ -1027,10 +932,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         : 16.0,
                                                                 letterSpacing:
                                                                     0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .titleMedium
-                                                                    .fontWeight,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
                                                                 fontStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleMedium
@@ -1187,7 +1091,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         context)
                                                                     .width >
                                                                 768.0
-                                                            ? 24.0
+                                                            ? 22.0
                                                             : 20.0,
                                                       ),
                                                       Text(
@@ -1239,10 +1143,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                   font:
                                                                       GoogleFonts
                                                                           .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .titleMedium
-                                                                        .fontWeight,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
                                                                     fontStyle: FlutterFlowTheme.of(
                                                                             context)
                                                                         .titleMedium
@@ -1255,10 +1158,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                           : 16.0,
                                                                   letterSpacing:
                                                                       0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .titleMedium
-                                                                      .fontWeight,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
@@ -1435,7 +1337,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                           context)
                                                                       .width >
                                                                   768.0
-                                                              ? 24.0
+                                                              ? 22.0
                                                               : 20.0,
                                                         ),
                                                         Text(
@@ -1487,10 +1389,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                 font:
                                                                     GoogleFonts
                                                                         .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .titleMedium
-                                                                      .fontWeight,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
                                                                   fontStyle: FlutterFlowTheme.of(
                                                                           context)
                                                                       .titleMedium
@@ -1503,10 +1404,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         : 16.0,
                                                                 letterSpacing:
                                                                     0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .titleMedium
-                                                                    .fontWeight,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
                                                                 fontStyle: FlutterFlowTheme.of(
                                                                         context)
                                                                     .titleMedium
@@ -1539,7 +1439,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     MdbLanguage
                                                                         .English
                                                                         .name) {
-                                                                  return 'By purchasing this session, I agree with the provided privacy policy and terms and conditions';
+                                                                  return 'By purchasing this session, I agree with the provided privacy policy and terms and conditions.';
                                                                 } else if (_model
                                                                         .getMoodbaord
                                                                         ?.firstOrNull
@@ -1547,7 +1447,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     MdbLanguage
                                                                         .Russian
                                                                         .name) {
-                                                                  return 'Приобретая эту съемку, я соглашаюсь с предоставленными политикой конфиденциальности и условиями использования';
+                                                                  return 'Приобретая эту съемку, я соглашаюсь с предоставленными политикой конфиденциальности и условиями использования.';
                                                                 } else if (_model
                                                                         .getMoodbaord
                                                                         ?.firstOrNull
@@ -1555,7 +1455,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     MdbLanguage
                                                                         .Ukrainian
                                                                         .name) {
-                                                                  return 'Купуючи цю зйомку, я погоджуюся з наданими політикою конфіденційності та умовами використання';
+                                                                  return 'Купуючи цю зйомку, я погоджуюся з наданими політикою конфіденційності та умовами використання.';
                                                                 } else if (_model
                                                                         .getMoodbaord
                                                                         ?.firstOrNull
@@ -1563,12 +1463,12 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     MdbLanguage
                                                                         .Cestina
                                                                         .name) {
-                                                                  return 'Zakoupením této relace souhlasím s poskytnutými zásadami ochrany osobních údajů a obchodními podmínkami';
+                                                                  return 'Zakoupením této relace souhlasím s poskytnutými zásadami ochrany osobních údajů a obchodními podmínkami.';
                                                                 } else {
-                                                                  return 'By purchasing this session, I agree with the provided privacy policy and terms and conditions';
+                                                                  return 'By purchasing this session, I agree with the provided privacy policy and terms and conditions.';
                                                                 }
                                                               }(),
-                                                              'By purchasing this session, I agree with the provided privacy policy and terms and conditions',
+                                                              'By purchasing this session, I agree with the provided privacy policy and terms and conditions.',
                                                             ),
                                                             style: FlutterFlowTheme
                                                                     .of(context)
@@ -1585,6 +1485,8 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         .titleMedium
                                                                         .fontStyle,
                                                                   ),
+                                                                  color: Color(
+                                                                      0xFF5F6368),
                                                                   fontSize:
                                                                       MediaQuery.sizeOf(context).width >
                                                                               768.0
@@ -1614,7 +1516,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                         ),
                                       ),
                                     Divider(
-                                      thickness: 2.0,
+                                      thickness: 0.5,
                                       color: FlutterFlowTheme.of(context).grey4,
                                     ),
                                     Expanded(
@@ -1693,10 +1595,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                   .override(
                                                                     font: GoogleFonts
                                                                         .inter(
-                                                                      fontWeight: FlutterFlowTheme.of(
-                                                                              context)
-                                                                          .titleLarge
-                                                                          .fontWeight,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
                                                                       fontStyle: FlutterFlowTheme.of(
                                                                               context)
                                                                           .titleLarge
@@ -1708,10 +1609,9 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         : 18.0,
                                                                     letterSpacing:
                                                                         0.0,
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .titleLarge
-                                                                        .fontWeight,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w600,
                                                                     fontStyle: FlutterFlowTheme.of(
                                                                             context)
                                                                         .titleLarge
@@ -1743,7 +1643,25 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                               gridDelegate:
                                                                   SliverSimpleGridDelegateWithFixedCrossAxisCount(
                                                                 crossAxisCount:
-                                                                    2,
+                                                                    () {
+                                                                  if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .TabletPortraitWidth
+                                                                          .toDouble()) {
+                                                                    return 2;
+                                                                  } else if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .TabletLandscapeWidth
+                                                                          .toDouble()) {
+                                                                    return 3;
+                                                                  } else {
+                                                                    return 4;
+                                                                  }
+                                                                }(),
                                                               ),
                                                               crossAxisSpacing:
                                                                   10.0,
@@ -1758,29 +1676,89 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                 final imageItem =
                                                                     image[
                                                                         imageIndex];
-                                                                return ClipRRect(
-                                                                  borderRadius:
-                                                                      BorderRadius
-                                                                          .circular(
-                                                                              8.0),
-                                                                  child: Image
-                                                                      .network(
-                                                                    valueOrDefault<
+                                                                return InkWell(
+                                                                  splashColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  focusColor: Colors
+                                                                      .transparent,
+                                                                  hoverColor: Colors
+                                                                      .transparent,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  onTap:
+                                                                      () async {
+                                                                    await Navigator
+                                                                        .push(
+                                                                      context,
+                                                                      PageTransition(
+                                                                        type: PageTransitionType
+                                                                            .fade,
+                                                                        child:
+                                                                            FlutterFlowExpandedImageView(
+                                                                          image:
+                                                                              Image.network(
+                                                                            valueOrDefault<String>(
+                                                                              imageItem.toString(),
+                                                                              'https://zexjdysgmdmgedbjuvsc.supabase.co/storage/v1/object/sign/tools/system/noCoverFolder.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ0b29scy9zeXN0ZW0vbm9Db3ZlckZvbGRlci5wbmciLCJpYXQiOjE3NDc3NzI0NjAsImV4cCI6MTg0MjM4MDQ2MH0.JdM2xYO2Fhr21e8EgPyNB8G46OibxbHQQW5lpP3SXtg',
+                                                                            ),
+                                                                            fit:
+                                                                                BoxFit.contain,
+                                                                            errorBuilder: (context, error, stackTrace) =>
+                                                                                Image.asset(
+                                                                              'assets/images/error_image.png',
+                                                                              fit: BoxFit.contain,
+                                                                            ),
+                                                                          ),
+                                                                          allowRotation:
+                                                                              false,
+                                                                          tag: valueOrDefault<
+                                                                              String>(
+                                                                            imageItem.toString(),
+                                                                            'https://zexjdysgmdmgedbjuvsc.supabase.co/storage/v1/object/sign/tools/system/noCoverFolder.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ0b29scy9zeXN0ZW0vbm9Db3ZlckZvbGRlci5wbmciLCJpYXQiOjE3NDc3NzI0NjAsImV4cCI6MTg0MjM4MDQ2MH0.JdM2xYO2Fhr21e8EgPyNB8G46OibxbHQQW5lpP3SXtg' +
+                                                                                '$imageIndex',
+                                                                          ),
+                                                                          useHeroAnimation:
+                                                                              true,
+                                                                        ),
+                                                                      ),
+                                                                    );
+                                                                  },
+                                                                  child: Hero(
+                                                                    tag: valueOrDefault<
                                                                         String>(
                                                                       imageItem
                                                                           .toString(),
-                                                                      'https://zexjdysgmdmgedbjuvsc.supabase.co/storage/v1/object/sign/tools/system/noCoverFolder.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ0b29scy9zeXN0ZW0vbm9Db3ZlckZvbGRlci5wbmciLCJpYXQiOjE3NDc3NzI0NjAsImV4cCI6MTg0MjM4MDQ2MH0.JdM2xYO2Fhr21e8EgPyNB8G46OibxbHQQW5lpP3SXtg',
+                                                                      'https://zexjdysgmdmgedbjuvsc.supabase.co/storage/v1/object/sign/tools/system/noCoverFolder.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ0b29scy9zeXN0ZW0vbm9Db3ZlckZvbGRlci5wbmciLCJpYXQiOjE3NDc3NzI0NjAsImV4cCI6MTg0MjM4MDQ2MH0.JdM2xYO2Fhr21e8EgPyNB8G46OibxbHQQW5lpP3SXtg' +
+                                                                          '$imageIndex',
                                                                     ),
-                                                                    fit: BoxFit
-                                                                        .cover,
-                                                                    errorBuilder: (context,
-                                                                            error,
-                                                                            stackTrace) =>
-                                                                        Image
-                                                                            .asset(
-                                                                      'assets/images/error_image.png',
-                                                                      fit: BoxFit
-                                                                          .cover,
+                                                                    transitionOnUserGestures:
+                                                                        true,
+                                                                    child:
+                                                                        ClipRRect(
+                                                                      borderRadius:
+                                                                          BorderRadius.circular(
+                                                                              8.0),
+                                                                      child: Image
+                                                                          .network(
+                                                                        valueOrDefault<
+                                                                            String>(
+                                                                          imageItem
+                                                                              .toString(),
+                                                                          'https://zexjdysgmdmgedbjuvsc.supabase.co/storage/v1/object/sign/tools/system/noCoverFolder.png?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1cmwiOiJ0b29scy9zeXN0ZW0vbm9Db3ZlckZvbGRlci5wbmciLCJpYXQiOjE3NDc3NzI0NjAsImV4cCI6MTg0MjM4MDQ2MH0.JdM2xYO2Fhr21e8EgPyNB8G46OibxbHQQW5lpP3SXtg',
+                                                                        ),
+                                                                        fit: BoxFit
+                                                                            .cover,
+                                                                        errorBuilder: (context,
+                                                                                error,
+                                                                                stackTrace) =>
+                                                                            Image.asset(
+                                                                          'assets/images/error_image.png',
+                                                                          fit: BoxFit
+                                                                              .cover,
+                                                                        ),
+                                                                      ),
                                                                     ),
                                                                   ),
                                                                 );
@@ -1818,9 +1796,8 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                       .override(
                                                                         font: GoogleFonts
                                                                             .inter(
-                                                                          fontWeight: FlutterFlowTheme.of(context)
-                                                                              .titleMedium
-                                                                              .fontWeight,
+                                                                          fontWeight:
+                                                                              FontWeight.w500,
                                                                           fontStyle: FlutterFlowTheme.of(context)
                                                                               .titleMedium
                                                                               .fontStyle,
@@ -1831,9 +1808,8 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                             : 16.0,
                                                                         letterSpacing:
                                                                             0.0,
-                                                                        fontWeight: FlutterFlowTheme.of(context)
-                                                                            .titleMedium
-                                                                            .fontWeight,
+                                                                        fontWeight:
+                                                                            FontWeight.w500,
                                                                         fontStyle: FlutterFlowTheme.of(context)
                                                                             .titleMedium
                                                                             .fontStyle,
@@ -1931,19 +1907,21 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                                 ),
                                                                                 style: FlutterFlowTheme.of(context).titleMedium.override(
                                                                                       font: GoogleFonts.inter(
-                                                                                        fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                                                                                        fontWeight: FontWeight.normal,
                                                                                         fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                                                                                       ),
                                                                                       fontSize: MediaQuery.sizeOf(context).width > 768.0 ? 18.0 : 16.0,
                                                                                       letterSpacing: 0.0,
-                                                                                      fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                                                                                      fontWeight: FontWeight.normal,
                                                                                       fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                                                                                     ),
                                                                               ),
                                                                             ),
                                                                           ],
                                                                         );
-                                                                      }),
+                                                                      }).divide(SizedBox(
+                                                                          height:
+                                                                              5.0)),
                                                                     );
                                                                   },
                                                                 ),
@@ -2016,7 +1994,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                   child:
                                                                       Container(
                                                                     height:
-                                                                        80.0,
+                                                                        60.0,
                                                                     constraints:
                                                                         BoxConstraints(
                                                                       minWidth:
@@ -2040,10 +2018,10 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                     child:
                                                                         Padding(
                                                                       padding: EdgeInsetsDirectional.fromSTEB(
-                                                                          15.0,
-                                                                          15.0,
-                                                                          15.0,
-                                                                          15.0),
+                                                                          5.0,
+                                                                          10.0,
+                                                                          10.0,
+                                                                          10.0),
                                                                       child:
                                                                           Row(
                                                                         mainAxisSize:
@@ -2067,12 +2045,12 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                               ).toString(),
                                                                               style: FlutterFlowTheme.of(context).titleMedium.override(
                                                                                     font: GoogleFonts.inter(
-                                                                                      fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                                                                                      fontWeight: FontWeight.w600,
                                                                                       fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                                                                                     ),
-                                                                                    fontSize: MediaQuery.sizeOf(context).width > 768.0 ? 18.0 : 16.0,
-                                                                                    letterSpacing: 0.0,
-                                                                                    fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                                                                                    fontSize: MediaQuery.sizeOf(context).width > 768.0 ? 18.0 : 14.0,
+                                                                                    letterSpacing: 0.5,
+                                                                                    fontWeight: FontWeight.w600,
                                                                                     fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                                                                                   ),
                                                                             ),
@@ -2153,7 +2131,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                                     Icon(
                                                                                       Icons.comment_outlined,
                                                                                       color: FlutterFlowTheme.of(context).main,
-                                                                                      size: MediaQuery.sizeOf(context).width > 768.0 ? 24.0 : 20.0,
+                                                                                      size: MediaQuery.sizeOf(context).width > 768.0 ? 22.0 : 20.0,
                                                                                     ),
                                                                                     Text(
                                                                                       valueOrDefault<String>(
@@ -2174,20 +2152,20 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                                       ),
                                                                                       style: FlutterFlowTheme.of(context).titleMedium.override(
                                                                                             font: GoogleFonts.inter(
-                                                                                              fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                                                                                              fontWeight: FontWeight.w600,
                                                                                               fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                                                                                             ),
                                                                                             color: FlutterFlowTheme.of(context).main,
                                                                                             fontSize: MediaQuery.sizeOf(context).width > 768.0 ? 18.0 : 16.0,
-                                                                                            letterSpacing: 0.0,
-                                                                                            fontWeight: FlutterFlowTheme.of(context).titleMedium.fontWeight,
+                                                                                            letterSpacing: 0.5,
+                                                                                            fontWeight: FontWeight.w600,
                                                                                             fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
                                                                                           ),
                                                                                     ),
                                                                                   ].divide(SizedBox(width: 8.0)),
                                                                                 ),
                                                                                 Divider(
-                                                                                  thickness: 1.0,
+                                                                                  thickness: 0.5,
                                                                                   color: FlutterFlowTheme.of(context).grey4,
                                                                                 ),
                                                                                 Row(
@@ -2216,7 +2194,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                                         );
                                                                       }).divide(SizedBox(
                                                                           height:
-                                                                              10.0)),
+                                                                              15.0)),
                                                                     );
                                                                   },
                                                                 ),
@@ -2225,7 +2203,7 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                                           ),
                                                         ),
                                                     ].divide(
-                                                        SizedBox(height: 10.0)),
+                                                        SizedBox(height: 15.0)),
                                                   ),
                                                 );
                                               }).divide(SizedBox(height: 25.0)),
@@ -2236,345 +2214,946 @@ class _MoodboardWidgetState extends State<MoodboardWidget>
                                     ),
                                     Align(
                                       alignment: AlignmentDirectional(0.0, 1.0),
-                                      child: Container(
-                                        decoration: BoxDecoration(),
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.max,
-                                          children: [
-                                            Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                RichText(
-                                                  textScaler:
-                                                      MediaQuery.of(context)
-                                                          .textScaler,
-                                                  text: TextSpan(
-                                                    children: [
-                                                      TextSpan(
-                                                        text:
-                                                            FFLocalizations.of(
-                                                                    context)
-                                                                .getText(
-                                                          'fhxehc7i' /* © */,
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 30.0, 0.0, 0.0),
+                                        child: Container(
+                                          decoration: BoxDecoration(),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.max,
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Flexible(
+                                                child: Builder(
+                                                  builder: (context) {
+                                                    if (MediaQuery.sizeOf(
+                                                                context)
+                                                            .width >
+                                                        FFAppConstants
+                                                                .TabletPortraitWidth
+                                                            .toDouble()) {
+                                                      return Container(
+                                                        width:
+                                                            MediaQuery.sizeOf(
+                                                                        context)
+                                                                    .width *
+                                                                1.0,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius.only(
+                                                            bottomLeft:
+                                                                Radius.circular(
+                                                                    0.0),
+                                                            bottomRight:
+                                                                Radius.circular(
+                                                                    0.0),
+                                                            topLeft:
+                                                                Radius.circular(
+                                                                    8.0),
+                                                            topRight:
+                                                                Radius.circular(
+                                                                    8.0),
+                                                          ),
+                                                          border: Border.all(
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .grey4,
+                                                            width: 0.5,
+                                                          ),
                                                         ),
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .bold,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .bold,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
+                                                        child: Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          children: [
+                                                            Padding(
+                                                              padding:
+                                                                  EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          20.0,
+                                                                          0.0,
+                                                                          20.0,
+                                                                          0.0),
+                                                              child: Container(
+                                                                width: () {
+                                                                  if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .MobileWidth
+                                                                          .toDouble()) {
+                                                                    return 355.0;
+                                                                  } else if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .TabletPortraitWidth
+                                                                          .toDouble()) {
+                                                                    return 600.0;
+                                                                  } else if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .TabletLandscapeWidth
+                                                                          .toDouble()) {
+                                                                    return 900.0;
+                                                                  } else {
+                                                                    return 1000.0;
+                                                                  }
+                                                                }(),
+                                                                decoration:
+                                                                    BoxDecoration(),
+                                                                alignment:
+                                                                    AlignmentDirectional(
+                                                                        0.0,
+                                                                        0.0),
+                                                                child: Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    InkWell(
+                                                                      splashColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      focusColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      hoverColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      highlightColor:
+                                                                          Colors
+                                                                              .transparent,
+                                                                      onTap:
+                                                                          () async {
+                                                                        await launchURL(
+                                                                            FFAppConstants.MainAppUrl);
+                                                                      },
+                                                                      child:
+                                                                          Row(
+                                                                        mainAxisSize:
+                                                                            MainAxisSize.max,
+                                                                        mainAxisAlignment:
+                                                                            MainAxisAlignment.center,
+                                                                        children:
+                                                                            [
+                                                                          Container(
+                                                                            width:
+                                                                                () {
+                                                                              if (MediaQuery.sizeOf(context).width < FFAppConstants.MobileWidth.toDouble()) {
+                                                                                return 15.0;
+                                                                              } else if (MediaQuery.sizeOf(context).width < FFAppConstants.TabletPortraitWidth.toDouble()) {
+                                                                                return 20.0;
+                                                                              } else if (MediaQuery.sizeOf(context).width < FFAppConstants.TabletLandscapeWidth.toDouble()) {
+                                                                                return 25.0;
+                                                                              } else {
+                                                                                return 30.0;
+                                                                              }
+                                                                            }(),
+                                                                            height:
+                                                                                () {
+                                                                              if (MediaQuery.sizeOf(context).width < FFAppConstants.MobileWidth.toDouble()) {
+                                                                                return 15.0;
+                                                                              } else if (MediaQuery.sizeOf(context).width < FFAppConstants.TabletPortraitWidth.toDouble()) {
+                                                                                return 20.0;
+                                                                              } else if (MediaQuery.sizeOf(context).width < FFAppConstants.TabletLandscapeWidth.toDouble()) {
+                                                                                return 25.0;
+                                                                              } else {
+                                                                                return 30.0;
+                                                                              }
+                                                                            }(),
+                                                                            decoration:
+                                                                                BoxDecoration(
+                                                                              image: DecorationImage(
+                                                                                fit: BoxFit.cover,
+                                                                                image: Image.asset(
+                                                                                  'assets/images/MainLogo.png',
+                                                                                ).image,
+                                                                              ),
+                                                                            ),
+                                                                          ),
+                                                                          Text(
+                                                                            FFLocalizations.of(context).getText(
+                                                                              '98e8drvc' /* Moodpic */,
+                                                                            ),
+                                                                            style: FlutterFlowTheme.of(context).titleMedium.override(
+                                                                                  font: GoogleFonts.inter(
+                                                                                    fontWeight: FontWeight.w600,
+                                                                                    fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
+                                                                                  ),
+                                                                                  fontSize: () {
+                                                                                    if (MediaQuery.sizeOf(context).width <= FFAppConstants.MobileWidth.toDouble()) {
+                                                                                      return 10.0;
+                                                                                    } else if (MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble()) {
+                                                                                      return 12.0;
+                                                                                    } else if (MediaQuery.sizeOf(context).width <= FFAppConstants.TabletLandscapeWidth.toDouble()) {
+                                                                                      return 14.0;
+                                                                                    } else {
+                                                                                      return 16.0;
+                                                                                    }
+                                                                                  }(),
+                                                                                  letterSpacing: 0.0,
+                                                                                  fontWeight: FontWeight.w600,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).titleMedium.fontStyle,
+                                                                                ),
+                                                                          ),
+                                                                        ].divide(SizedBox(width: 15.0)),
+                                                                      ),
+                                                                    ),
+                                                                    Row(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .max,
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .center,
+                                                                      children:
+                                                                          [
+                                                                        InkWell(
+                                                                          splashColor:
+                                                                              Colors.transparent,
+                                                                          focusColor:
+                                                                              Colors.transparent,
+                                                                          hoverColor:
+                                                                              Colors.transparent,
+                                                                          highlightColor:
+                                                                              Colors.transparent,
+                                                                          onTap:
+                                                                              () async {
+                                                                            // Instagram
+                                                                            await launchURL(FFAppConstants.InstagramUrl);
+                                                                          },
+                                                                          child:
+                                                                              FaIcon(
+                                                                            FontAwesomeIcons.instagram,
+                                                                            color:
+                                                                                Color(0xFF5F6368),
+                                                                            size: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                                ? 18.0
+                                                                                : 22.0,
+                                                                          ),
+                                                                        ),
+                                                                        InkWell(
+                                                                          splashColor:
+                                                                              Colors.transparent,
+                                                                          focusColor:
+                                                                              Colors.transparent,
+                                                                          hoverColor:
+                                                                              Colors.transparent,
+                                                                          highlightColor:
+                                                                              Colors.transparent,
+                                                                          onTap:
+                                                                              () async {
+                                                                            // Pinterest
+                                                                            await launchURL(FFAppConstants.PinterestUrl);
+                                                                          },
+                                                                          child:
+                                                                              FaIcon(
+                                                                            FontAwesomeIcons.pinterestP,
+                                                                            color:
+                                                                                Color(0xFF5F6368),
+                                                                            size: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                                ? 18.0
+                                                                                : 22.0,
+                                                                          ),
+                                                                        ),
+                                                                        InkWell(
+                                                                          splashColor:
+                                                                              Colors.transparent,
+                                                                          focusColor:
+                                                                              Colors.transparent,
+                                                                          hoverColor:
+                                                                              Colors.transparent,
+                                                                          highlightColor:
+                                                                              Colors.transparent,
+                                                                          onTap:
+                                                                              () async {
+                                                                            await launchURL(FFAppConstants.EmailUrl);
+                                                                          },
+                                                                          child:
+                                                                              Icon(
+                                                                            Icons.mail_outline_rounded,
+                                                                            color:
+                                                                                Color(0xFF5F6368),
+                                                                            size: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                                ? 18.0
+                                                                                : 22.0,
+                                                                          ),
+                                                                        ),
+                                                                      ].divide(SizedBox(
+                                                                              width: 20.0)),
+                                                                    ),
+                                                                    Row(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .max,
+                                                                      children:
+                                                                          [
+                                                                        Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            InkWell(
+                                                                              splashColor: Colors.transparent,
+                                                                              focusColor: Colors.transparent,
+                                                                              hoverColor: Colors.transparent,
+                                                                              highlightColor: Colors.transparent,
+                                                                              onTap: () async {
+                                                                                // Privacy
+
+                                                                                context.goNamed(
+                                                                                  PrivacyWidget.routeName,
+                                                                                  extra: <String, dynamic>{
+                                                                                    '__transition_info__': TransitionInfo(
+                                                                                      hasTransition: true,
+                                                                                      transitionType: PageTransitionType.fade,
+                                                                                      duration: Duration(milliseconds: 0),
+                                                                                    ),
+                                                                                  },
+                                                                                );
+                                                                              },
+                                                                              child: Text(
+                                                                                FFLocalizations.of(context).getText(
+                                                                                  'i75x3foh' /* Privacy Policy */,
+                                                                                ),
+                                                                                style: FlutterFlowTheme.of(context).labelMedium.override(
+                                                                                      font: GoogleFonts.inter(
+                                                                                        fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                        fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                      ),
+                                                                                      color: FlutterFlowTheme.of(context).grey2,
+                                                                                      fontSize: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble() ? 10.0 : 12.0,
+                                                                                      letterSpacing: 0.0,
+                                                                                      fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                      fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                    ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                        Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            InkWell(
+                                                                              splashColor: Colors.transparent,
+                                                                              focusColor: Colors.transparent,
+                                                                              hoverColor: Colors.transparent,
+                                                                              highlightColor: Colors.transparent,
+                                                                              onTap: () async {
+                                                                                // Terms
+
+                                                                                context.goNamed(
+                                                                                  TermsWidget.routeName,
+                                                                                  extra: <String, dynamic>{
+                                                                                    '__transition_info__': TransitionInfo(
+                                                                                      hasTransition: true,
+                                                                                      transitionType: PageTransitionType.fade,
+                                                                                      duration: Duration(milliseconds: 0),
+                                                                                    ),
+                                                                                  },
+                                                                                );
+                                                                              },
+                                                                              child: Text(
+                                                                                FFLocalizations.of(context).getText(
+                                                                                  '1z25e64u' /* Terms and Conditions */,
+                                                                                ),
+                                                                                style: FlutterFlowTheme.of(context).labelMedium.override(
+                                                                                      font: GoogleFonts.inter(
+                                                                                        fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                        fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                      ),
+                                                                                      color: FlutterFlowTheme.of(context).grey2,
+                                                                                      fontSize: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble() ? 10.0 : 12.0,
+                                                                                      letterSpacing: 0.0,
+                                                                                      fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                      fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                    ),
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ].divide(SizedBox(
+                                                                              width: 15.0)),
+                                                                    ),
+                                                                  ],
                                                                 ),
-                                                      ),
-                                                      TextSpan(
-                                                        text:
-                                                            FFLocalizations.of(
-                                                                    context)
-                                                                .getText(
-                                                          'j2o4fy1d' /* 2025  */,
-                                                        ),
-                                                        style:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .bodyMedium
-                                                                .override(
-                                                                  font:
-                                                                      GoogleFonts
-                                                                          .inter(
-                                                                    fontWeight: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontWeight,
-                                                                    fontStyle: FlutterFlowTheme.of(
-                                                                            context)
-                                                                        .bodyMedium
-                                                                        .fontStyle,
-                                                                  ),
-                                                                  letterSpacing:
-                                                                      0.0,
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
+                                                              ),
+                                                            ),
+                                                            Padding(
+                                                              padding:
+                                                                  EdgeInsetsDirectional
+                                                                      .fromSTEB(
+                                                                          20.0,
+                                                                          0.0,
+                                                                          20.0,
+                                                                          0.0),
+                                                              child: Container(
+                                                                width: () {
+                                                                  if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .MobileWidth
+                                                                          .toDouble()) {
+                                                                    return 355.0;
+                                                                  } else if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .TabletPortraitWidth
+                                                                          .toDouble()) {
+                                                                    return 600.0;
+                                                                  } else if (MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width <=
+                                                                      FFAppConstants
+                                                                              .TabletLandscapeWidth
+                                                                          .toDouble()) {
+                                                                    return 900.0;
+                                                                  } else {
+                                                                    return 1000.0;
+                                                                  }
+                                                                }(),
+                                                                decoration:
+                                                                    BoxDecoration(),
+                                                                alignment:
+                                                                    AlignmentDirectional(
+                                                                        0.0,
+                                                                        0.0),
+                                                                child: Row(
+                                                                  mainAxisSize:
+                                                                      MainAxisSize
+                                                                          .max,
+                                                                  mainAxisAlignment:
+                                                                      MainAxisAlignment
+                                                                          .spaceBetween,
+                                                                  children: [
+                                                                    Row(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .max,
+                                                                      children: [
+                                                                        Text(
+                                                                          FFAppConstants
+                                                                              .YearsReserved,
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.inter(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                ),
+                                                                                color: Color(0xFF5F6368),
+                                                                                fontSize: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble() ? 10.0 : 12.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                        Text(
+                                                                          FFLocalizations.of(context)
+                                                                              .getText(
+                                                                            'mbyr3mlj' /* All rights reserved. */,
+                                                                          ),
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .override(
+                                                                                font: GoogleFonts.inter(
+                                                                                  fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                  fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                                ),
+                                                                                color: FlutterFlowTheme.of(context).grey2,
+                                                                                fontSize: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble() ? 10.0 : 12.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                                fontStyle: FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                              ),
+                                                                        ),
+                                                                      ],
+                                                                    ),
+                                                                  ],
                                                                 ),
-                                                      ),
-                                                      TextSpan(
-                                                        text:
-                                                            FFLocalizations.of(
-                                                                    context)
-                                                                .getText(
-                                                          'tnswyxzv' /* Все права защищены  */,
+                                                              ),
+                                                            ),
+                                                          ]
+                                                              .divide(SizedBox(
+                                                                  height: 15.0))
+                                                              .addToStart(
+                                                                  SizedBox(
+                                                                      height:
+                                                                          50.0))
+                                                              .addToEnd(SizedBox(
+                                                                  height:
+                                                                      50.0)),
                                                         ),
-                                                        style: TextStyle(),
-                                                      ),
-                                                      TextSpan(
-                                                        text:
-                                                            FFLocalizations.of(
-                                                                    context)
-                                                                .getText(
-                                                          'yrigivm3' /* Moodpic */,
+                                                      );
+                                                    } else {
+                                                      return Container(
+                                                        width:
+                                                            MediaQuery.sizeOf(
+                                                                        context)
+                                                                    .width *
+                                                                1.0,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          borderRadius:
+                                                              BorderRadius.only(
+                                                            bottomLeft:
+                                                                Radius.circular(
+                                                                    0.0),
+                                                            bottomRight:
+                                                                Radius.circular(
+                                                                    0.0),
+                                                            topLeft:
+                                                                Radius.circular(
+                                                                    8.0),
+                                                            topRight:
+                                                                Radius.circular(
+                                                                    8.0),
+                                                          ),
+                                                          border: Border.all(
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .grey4,
+                                                            width: 0.5,
+                                                          ),
                                                         ),
-                                                        style: TextStyle(),
-                                                        mouseCursor:
-                                                            SystemMouseCursors
-                                                                .click,
-                                                        recognizer:
-                                                            TapGestureRecognizer()
-                                                              ..onTap =
-                                                                  () async {
-                                                                // Open url
+                                                        child: Column(
+                                                          mainAxisSize:
+                                                              MainAxisSize.max,
+                                                          children: [
+                                                            InkWell(
+                                                              splashColor: Colors
+                                                                  .transparent,
+                                                              focusColor: Colors
+                                                                  .transparent,
+                                                              hoverColor: Colors
+                                                                  .transparent,
+                                                              highlightColor:
+                                                                  Colors
+                                                                      .transparent,
+                                                              onTap: () async {
+                                                                // Home Page
                                                                 await launchURL(
-                                                                    'https://www.instagram.com/evakobz/');
+                                                                    FFAppConstants
+                                                                        .MainAppUrl);
                                                               },
-                                                      ),
-                                                      TextSpan(
-                                                        text:
-                                                            FFLocalizations.of(
-                                                                    context)
-                                                                .getText(
-                                                          '1jz7fnj7' /* ® */,
-                                                        ),
-                                                        style: TextStyle(),
-                                                      )
-                                                    ],
-                                                    style: FlutterFlowTheme.of(
-                                                            context)
-                                                        .bodyMedium
-                                                        .override(
-                                                          font:
-                                                              GoogleFonts.inter(
-                                                            fontWeight:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                            fontStyle:
-                                                                FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                          ),
-                                                          fontSize: MediaQuery.sizeOf(
+                                                              child: Row(
+                                                                mainAxisSize:
+                                                                    MainAxisSize
+                                                                        .max,
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .center,
+                                                                children: [
+                                                                  Container(
+                                                                    width: 24.0,
+                                                                    height:
+                                                                        24.0,
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      image:
+                                                                          DecorationImage(
+                                                                        fit: BoxFit
+                                                                            .cover,
+                                                                        image: Image
+                                                                            .asset(
+                                                                          'assets/images/MainLogo.png',
+                                                                        ).image,
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                  Text(
+                                                                    FFLocalizations.of(
+                                                                            context)
+                                                                        .getText(
+                                                                      '25nssn16' /* Moodpic */,
+                                                                    ),
+                                                                    style: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .titleMedium
+                                                                        .override(
+                                                                          font:
+                                                                              GoogleFonts.inter(
+                                                                            fontWeight:
+                                                                                FontWeight.w600,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).titleMedium.fontStyle,
+                                                                          ),
+                                                                          fontSize:
+                                                                              12.0,
+                                                                          letterSpacing:
+                                                                              0.0,
+                                                                          fontWeight:
+                                                                              FontWeight.w600,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .titleMedium
+                                                                              .fontStyle,
+                                                                        ),
+                                                                  ),
+                                                                ].divide(SizedBox(
+                                                                    width:
+                                                                        10.0)),
+                                                              ),
+                                                            ),
+                                                            Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                InkWell(
+                                                                  splashColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  focusColor: Colors
+                                                                      .transparent,
+                                                                  hoverColor: Colors
+                                                                      .transparent,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  onTap:
+                                                                      () async {
+                                                                    // Privacy
+
+                                                                    context
+                                                                        .goNamed(
+                                                                      PrivacyWidget
+                                                                          .routeName,
+                                                                      extra: <String,
+                                                                          dynamic>{
+                                                                        '__transition_info__':
+                                                                            TransitionInfo(
+                                                                          hasTransition:
+                                                                              true,
+                                                                          transitionType:
+                                                                              PageTransitionType.fade,
+                                                                          duration:
+                                                                              Duration(milliseconds: 0),
+                                                                        ),
+                                                                      },
+                                                                    );
+                                                                  },
+                                                                  child: Text(
+                                                                    FFLocalizations.of(
+                                                                            context)
+                                                                        .getText(
+                                                                      'reg358n5' /* Privacy Policy */,
+                                                                    ),
+                                                                    style: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .override(
+                                                                          font:
+                                                                              GoogleFonts.inter(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                          ),
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).grey2,
+                                                                          fontSize: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                              ? 10.0
+                                                                              : 12.0,
+                                                                          letterSpacing:
+                                                                              0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontStyle,
+                                                                        ),
+                                                                  ),
+                                                                ),
+                                                                InkWell(
+                                                                  splashColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  focusColor: Colors
+                                                                      .transparent,
+                                                                  hoverColor: Colors
+                                                                      .transparent,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  onTap:
+                                                                      () async {
+                                                                    // Terms
+
+                                                                    context
+                                                                        .goNamed(
+                                                                      TermsWidget
+                                                                          .routeName,
+                                                                      extra: <String,
+                                                                          dynamic>{
+                                                                        '__transition_info__':
+                                                                            TransitionInfo(
+                                                                          hasTransition:
+                                                                              true,
+                                                                          transitionType:
+                                                                              PageTransitionType.fade,
+                                                                          duration:
+                                                                              Duration(milliseconds: 0),
+                                                                        ),
+                                                                      },
+                                                                    );
+                                                                  },
+                                                                  child: Text(
+                                                                    FFLocalizations.of(
+                                                                            context)
+                                                                        .getText(
+                                                                      'xde836n5' /* Terms and Conditions */,
+                                                                    ),
+                                                                    style: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMedium
+                                                                        .override(
+                                                                          font:
+                                                                              GoogleFonts.inter(
+                                                                            fontWeight:
+                                                                                FlutterFlowTheme.of(context).labelMedium.fontWeight,
+                                                                            fontStyle:
+                                                                                FlutterFlowTheme.of(context).labelMedium.fontStyle,
+                                                                          ),
+                                                                          color:
+                                                                              FlutterFlowTheme.of(context).grey2,
+                                                                          fontSize: MediaQuery.sizeOf(context).width <= FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                              ? 10.0
+                                                                              : 12.0,
+                                                                          letterSpacing:
+                                                                              0.0,
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontStyle,
+                                                                        ),
+                                                                  ),
+                                                                ),
+                                                              ].divide(SizedBox(
+                                                                  width: 10.0)),
+                                                            ),
+                                                            Divider(
+                                                              thickness: 0.3,
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .grey4,
+                                                            ),
+                                                            Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                InkWell(
+                                                                  splashColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  focusColor: Colors
+                                                                      .transparent,
+                                                                  hoverColor: Colors
+                                                                      .transparent,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  onTap:
+                                                                      () async {
+                                                                    // Instagram
+                                                                    await launchURL(
+                                                                        FFAppConstants
+                                                                            .InstagramUrl);
+                                                                  },
+                                                                  child: FaIcon(
+                                                                    FontAwesomeIcons
+                                                                        .instagram,
+                                                                    color: Color(
+                                                                        0xFF5F6368),
+                                                                    size: MediaQuery.sizeOf(context).width <=
+                                                                            FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                        ? 18.0
+                                                                        : 22.0,
+                                                                  ),
+                                                                ),
+                                                                InkWell(
+                                                                  splashColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  focusColor: Colors
+                                                                      .transparent,
+                                                                  hoverColor: Colors
+                                                                      .transparent,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  onTap:
+                                                                      () async {
+                                                                    // Pinterest
+                                                                    await launchURL(
+                                                                        FFAppConstants
+                                                                            .PinterestUrl);
+                                                                  },
+                                                                  child: FaIcon(
+                                                                    FontAwesomeIcons
+                                                                        .pinterestP,
+                                                                    color: Color(
+                                                                        0xFF5F6368),
+                                                                    size: MediaQuery.sizeOf(context).width <=
+                                                                            FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                        ? 18.0
+                                                                        : 22.0,
+                                                                  ),
+                                                                ),
+                                                                InkWell(
+                                                                  splashColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  focusColor: Colors
+                                                                      .transparent,
+                                                                  hoverColor: Colors
+                                                                      .transparent,
+                                                                  highlightColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  onTap:
+                                                                      () async {
+                                                                    await launchURL(
+                                                                        FFAppConstants
+                                                                            .EmailUrl);
+                                                                  },
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .mail_outline_rounded,
+                                                                    color: Color(
+                                                                        0xFF5F6368),
+                                                                    size: MediaQuery.sizeOf(context).width <=
+                                                                            FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                        ? 18.0
+                                                                        : 22.0,
+                                                                  ),
+                                                                ),
+                                                              ].divide(SizedBox(
+                                                                  width: 20.0)),
+                                                            ),
+                                                            Row(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .max,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .center,
+                                                              children: [
+                                                                Text(
+                                                                  FFAppConstants
+                                                                      .YearsReserved,
+                                                                  style: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .width >
-                                                                  768.0
-                                                              ? 14.0
-                                                              : 12.0,
-                                                          letterSpacing: 0.0,
-                                                          fontWeight:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontWeight,
-                                                          fontStyle:
-                                                              FlutterFlowTheme.of(
-                                                                      context)
-                                                                  .bodyMedium
-                                                                  .fontStyle,
+                                                                      .labelMedium
+                                                                      .override(
+                                                                        font: GoogleFonts
+                                                                            .inter(
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontStyle,
+                                                                        ),
+                                                                        color: Color(
+                                                                            0xFF5F6368),
+                                                                        fontSize: MediaQuery.sizeOf(context).width <=
+                                                                                FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                            ? 10.0
+                                                                            : 12.0,
+                                                                        letterSpacing:
+                                                                            0.0,
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .labelMedium
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .labelMedium
+                                                                            .fontStyle,
+                                                                      ),
+                                                                ),
+                                                                Text(
+                                                                  FFLocalizations.of(
+                                                                          context)
+                                                                      .getText(
+                                                                    'j2q79o3o' /* All rights reserved. */,
+                                                                  ),
+                                                                  style: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMedium
+                                                                      .override(
+                                                                        font: GoogleFonts
+                                                                            .inter(
+                                                                          fontWeight: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontWeight,
+                                                                          fontStyle: FlutterFlowTheme.of(context)
+                                                                              .labelMedium
+                                                                              .fontStyle,
+                                                                        ),
+                                                                        color: FlutterFlowTheme.of(context)
+                                                                            .grey2,
+                                                                        fontSize: MediaQuery.sizeOf(context).width <=
+                                                                                FFAppConstants.TabletPortraitWidth.toDouble()
+                                                                            ? 10.0
+                                                                            : 12.0,
+                                                                        letterSpacing:
+                                                                            0.0,
+                                                                        fontWeight: FlutterFlowTheme.of(context)
+                                                                            .labelMedium
+                                                                            .fontWeight,
+                                                                        fontStyle: FlutterFlowTheme.of(context)
+                                                                            .labelMedium
+                                                                            .fontStyle,
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                          ]
+                                                              .divide(SizedBox(
+                                                                  height: 10.0))
+                                                              .addToStart(
+                                                                  SizedBox(
+                                                                      height:
+                                                                          10.0))
+                                                              .addToEnd(SizedBox(
+                                                                  height:
+                                                                      20.0)),
                                                         ),
-                                                  ),
+                                                      );
+                                                    }
+                                                  },
                                                 ),
-                                              ],
-                                            ),
-                                            Align(
-                                              alignment: AlignmentDirectional(
-                                                  0.0, 0.0),
-                                              child: Wrap(
-                                                spacing: 30.0,
-                                                runSpacing: 0.0,
-                                                alignment: WrapAlignment.start,
-                                                crossAxisAlignment:
-                                                    WrapCrossAlignment.start,
-                                                direction: Axis.horizontal,
-                                                runAlignment:
-                                                    WrapAlignment.start,
-                                                verticalDirection:
-                                                    VerticalDirection.down,
-                                                clipBehavior: Clip.none,
-                                                children: [
-                                                  InkWell(
-                                                    splashColor:
-                                                        Colors.transparent,
-                                                    focusColor:
-                                                        Colors.transparent,
-                                                    hoverColor:
-                                                        Colors.transparent,
-                                                    highlightColor:
-                                                        Colors.transparent,
-                                                    onTap: () async {
-                                                      context.goNamed(
-                                                        PrivacyWidget.routeName,
-                                                        extra: <String,
-                                                            dynamic>{
-                                                          kTransitionInfoKey:
-                                                              TransitionInfo(
-                                                            hasTransition: true,
-                                                            transitionType:
-                                                                PageTransitionType
-                                                                    .fade,
-                                                            duration: Duration(
-                                                                milliseconds:
-                                                                    0),
-                                                          ),
-                                                        },
-                                                      );
-                                                    },
-                                                    child: Text(
-                                                      FFLocalizations.of(
-                                                              context)
-                                                          .getText(
-                                                        'eqcqx8wa' /* Политика конфиденциальности */,
-                                                      ),
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .grey3,
-                                                                fontSize:
-                                                                    MediaQuery.sizeOf(context).width >
-                                                                            768.0
-                                                                        ? 14.0
-                                                                        : 12.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                                decoration:
-                                                                    TextDecoration
-                                                                        .underline,
-                                                              ),
-                                                    ),
-                                                  ),
-                                                  InkWell(
-                                                    splashColor:
-                                                        Colors.transparent,
-                                                    focusColor:
-                                                        Colors.transparent,
-                                                    hoverColor:
-                                                        Colors.transparent,
-                                                    highlightColor:
-                                                        Colors.transparent,
-                                                    onTap: () async {
-                                                      context.goNamed(
-                                                        TermsWidget.routeName,
-                                                        extra: <String,
-                                                            dynamic>{
-                                                          kTransitionInfoKey:
-                                                              TransitionInfo(
-                                                            hasTransition: true,
-                                                            transitionType:
-                                                                PageTransitionType
-                                                                    .fade,
-                                                            duration: Duration(
-                                                                milliseconds:
-                                                                    0),
-                                                          ),
-                                                        },
-                                                      );
-                                                    },
-                                                    child: Text(
-                                                      FFLocalizations.of(
-                                                              context)
-                                                          .getText(
-                                                        'qix4uar8' /* Условия использования */,
-                                                      ),
-                                                      style:
-                                                          FlutterFlowTheme.of(
-                                                                  context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                font:
-                                                                    GoogleFonts
-                                                                        .inter(
-                                                                  fontWeight: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontWeight,
-                                                                  fontStyle: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .bodyMedium
-                                                                      .fontStyle,
-                                                                ),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .grey3,
-                                                                fontSize:
-                                                                    MediaQuery.sizeOf(context).width >
-                                                                            768.0
-                                                                        ? 14.0
-                                                                        : 12.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontWeight,
-                                                                fontStyle: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .bodyMedium
-                                                                    .fontStyle,
-                                                                decoration:
-                                                                    TextDecoration
-                                                                        .underline,
-                                                              ),
-                                                    ),
-                                                  ),
-                                                ],
                                               ),
-                                            ),
-                                          ]
-                                              .divide(SizedBox(height: 10.0))
-                                              .addToEnd(SizedBox(height: 10.0)),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
                                   ]
-                                      .divide(SizedBox(height: 10.0))
+                                      .divide(SizedBox(
+                                          height:
+                                              MediaQuery.sizeOf(context).width <
+                                                      FFAppConstants.MobileWidth
+                                                          .toDouble()
+                                                  ? 15.0
+                                                  : 25.0))
                                       .addToStart(SizedBox(height: 10.0)),
                                 ),
                               ),

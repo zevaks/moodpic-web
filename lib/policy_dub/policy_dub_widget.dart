@@ -2,28 +2,28 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'blog_page1_model.dart';
-export 'blog_page1_model.dart';
+import 'policy_dub_model.dart';
+export 'policy_dub_model.dart';
 
-class BlogPage1Widget extends StatefulWidget {
-  const BlogPage1Widget({super.key});
+class PolicyDubWidget extends StatefulWidget {
+  const PolicyDubWidget({super.key});
 
-  static String routeName = 'BlogPage1';
-  static String routePath = '/blog/page-1';
+  static String routeName = 'PolicyDub';
+  static String routePath = '/policyDub';
 
   @override
-  State<BlogPage1Widget> createState() => _BlogPage1WidgetState();
+  State<PolicyDubWidget> createState() => _PolicyDubWidgetState();
 }
 
-class _BlogPage1WidgetState extends State<BlogPage1Widget> {
-  late BlogPage1Model _model;
+class _PolicyDubWidgetState extends State<PolicyDubWidget> {
+  late PolicyDubModel _model;
 
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    _model = createModel(context, () => BlogPage1Model());
+    _model = createModel(context, () => PolicyDubModel());
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
@@ -38,7 +38,7 @@ class _BlogPage1WidgetState extends State<BlogPage1Widget> {
   @override
   Widget build(BuildContext context) {
     return Title(
-        title: 'BlogPage1',
+        title: 'PolicyDub',
         color: FlutterFlowTheme.of(context).primary.withAlpha(0XFF),
         child: GestureDetector(
           onTap: () {
@@ -53,7 +53,7 @@ class _BlogPage1WidgetState extends State<BlogPage1Widget> {
               automaticallyImplyLeading: false,
               title: Text(
                 FFLocalizations.of(context).getText(
-                  'izo24rwe' /* Page Title */,
+                  'i0vpqj36' /* Page Title */,
                 ),
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
                       font: GoogleFonts.inter(

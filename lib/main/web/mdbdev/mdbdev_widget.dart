@@ -93,7 +93,13 @@ class _MdbdevWidgetState extends State<MdbdevWidget>
           },
           child: Scaffold(
             key: scaffoldKey,
-            backgroundColor: FlutterFlowTheme.of(context).background,
+            backgroundColor: colorFromCssString(
+              valueOrDefault<String>(
+                _model.getMoodbaord?.firstOrNull?.mdbBkgColor,
+                '#FFFFFF',
+              ),
+              defaultColor: Colors.white,
+            ),
             body: SafeArea(
               top: true,
               child: Container(
@@ -195,7 +201,7 @@ class _MdbdevWidgetState extends State<MdbdevWidget>
                                       context.goNamed(
                                         MoodpicWidget.routeName,
                                         extra: <String, dynamic>{
-                                          kTransitionInfoKey: TransitionInfo(
+                                          '__transition_info__': TransitionInfo(
                                             hasTransition: true,
                                             transitionType:
                                                 PageTransitionType.fade,
@@ -2377,7 +2383,7 @@ class _MdbdevWidgetState extends State<MdbdevWidget>
                                                   context.goNamed(
                                                     PrivacyWidget.routeName,
                                                     extra: <String, dynamic>{
-                                                      kTransitionInfoKey:
+                                                      '__transition_info__':
                                                           TransitionInfo(
                                                         hasTransition: true,
                                                         transitionType:
@@ -2447,7 +2453,7 @@ class _MdbdevWidgetState extends State<MdbdevWidget>
                                                   context.goNamed(
                                                     TermsWidget.routeName,
                                                     extra: <String, dynamic>{
-                                                      kTransitionInfoKey:
+                                                      '__transition_info__':
                                                           TransitionInfo(
                                                         hasTransition: true,
                                                         transitionType:
